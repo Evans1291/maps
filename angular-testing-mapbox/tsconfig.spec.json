@@ -1,0 +1,12 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "outDir": "./out-tsc/spec",
+    "types": ["jasmine"]
+  },
+  "files": [
+    "src/test.ts",
+    "src/app/state/tracking.reducer.spec.ts"
+  ],
+  "include": ["src/**/*.spec.ts", "src/**/*.d.ts"]
+}

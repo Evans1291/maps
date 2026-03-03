@@ -1,0 +1,22 @@
+<div class="container">
+  <h2>Demo: Mapbox + Animaciones + Tracking + Redux</h2>
+
+  <div class="card">
+    <mgl-map [style]="'mapbox://styles/mapbox/streets-v11'" [zoom]="[zoom]" [center]="center" style="height: 360px;">
+      <mgl-marker [lngLat]="center" (markerClick)="openPopup()" [offset]="[0, -20]" id="demo-marker"></mgl-marker>
+      <mgl-popup *ngIf="markerPopup" [lngLat]="center" (close)="closePopup()">Hola 👋 ¡Hiciste click en el marcador!</mgl-popup>
+    </mgl-map>
+  </div>
+
+  <div class="row">
+    <button appClickTrack trackTag="like" id="btn-like">Like</button>
+    <button appClickTrack trackTag="share" id="btn-share">Share</button>
+    <button (click)="manualTrack('manual')" id="btn-manual">Track manual</button>
+    <app-anim-box></app-anim-box>
+  </div>
+
+  <div class="card">
+    <h3>Contadores (Redux)</h3>
+    <pre>{{ (counts$ | async) | json }}</pre>
+  </div>
+</div>
